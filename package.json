@@ -1,6 +1,6 @@
 {
   "name": "zero-day-network-defense",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Original cyber-themed tower defense game",
   "scripts": {"start":"node scripts/server.cjs","test":"node --test tests/*.test.cjs","build":"node scripts/build.cjs"},

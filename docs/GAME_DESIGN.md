@@ -1,4 +1,4 @@
-# Game design — v0.1
+# Game design — v0.2
 
 ZERO//DAY is a premium top-down grid defense game, not a security product. The player protects a core, earns credits from destroyed threats and wave completion, and chooses where and how to deploy defenses. No accounts, external APIs, or real network activity.
 
@@ -18,7 +18,8 @@ ZERO//DAY is a premium top-down grid defense game, not a security product. The p
 Graphite electronic boards, cyan signal lanes, clear archetypal turret silhouettes, distinct enemy colors AND shapes, red ingress and green core, short firing beams, radial impacts, upgraded turret armor, unobtrusive tactical HUD. No proprietary references or assets.
 
 ## Balance/UX targets
-- A first-time player can place a tower and start a wave without instruction outside the UI.
+- First-time players start Quick Defense on The Perimeter with a skippable, action-driven tutorial covering Firewall selection, guided placement, Packet Burst upgrade, wave initiation and completion. After wave one, they continue the same run. Skip/completion is remembered locally. Replay resets the run.
+- The Field Guide and incoming-wave chips open dossiers for all nine enemy types, displaying canonical base stats and original sprites with counter recommendations.
 - Quick mode should be winnable with a plausible mix of defenses.
 - Standard should teach support counters before its difficulty ramps.
 - Keep threat/economy data in engine definitions; tune from recorded playthroughs.
