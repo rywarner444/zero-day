@@ -2,56 +2,78 @@
 
 **Build. Upgrade. Defend. Survive the breach.**
 
-An original, browser-native tower defense game inspired by cybersecurity operations. Defend an enterprise data core against simulated digital threats, earn credits, and build synergistic defenses. All threats and attacks are fictional game mechanics, not real network actions.
+## ▶ [Play ZERO//DAY in your browser](https://rywarner444.github.io/zero-day/)
 
-> **Private development build v0.2.0.** No public deployment or repository visibility change is authorized.
+**Free to play. No download, installation, account, or GitHub Codespace required.** Just open the link in a modern browser and start playing.
 
-## Play locally
+An original, browser-native tower defense game inspired by cybersecurity operations. Protect an enterprise data core from simulated digital threats by deploying, upgrading, and combining network defenses.
 
-Open `index.html` in a modern browser, or run:
+## How to play
+
+1. **Launch the game** using the link above. Quick Defense (10 waves) is selected by default.
+2. **Follow the interactive tutorial.** Select a Firewall, deploy it on the highlighted grid tile, and buy its first upgrade. You can skip the tutorial at any time.
+3. **Initiate the wave.** Your defenses automatically attack threats moving along the network route. Stop them before they reach the green data core.
+4. **Build and upgrade.** Earn credits by eliminating enemies. Spend them on additional defenses, upgrades, and complementary abilities between waves.
+5. **Survive all 10 waves** to win Quick Defense. Bosses appear every tenth wave.
+
+**Need help?** Open **Field Guide → Know your enemy** to inspect all nine enemy types, their appearance, base health, speed, abilities, and recommended counters. You can also replay the tutorial from the Field Guide (this resets your run).
+
+### Game modes
+
+Choose **New Operation** to select one of three maps and five mission protocols.
+
+| Mode | Objective |
+| --- | --- |
+| Quick Defense | Survive 10 waves — ideal for your first playthrough |
+| Standard | Survive 40 waves |
+| Daily Breach | Complete 20 seeded waves |
+| Endless | Survive as long as possible |
+| Sandbox | Experiment with 25,000 starting credits |
+
+### Controls
+
+| Action | Control |
+| --- | --- |
+| Select a defense | Click its card or press 1–8 |
+| Deploy a defense | Click an empty grid tile (or focus the grid, use arrows and Enter) |
+| Upgrade, change targeting, or sell | Click a placed defense |
+| Start the next wave | Initiate Wave or Space |
+| Pause | P |
+| Clear selection | Esc |
+
+Use the speed controls to accelerate waves and toggle Auto-wave to advance automatically. Each defense has two three-tier upgrade paths with a 3/2 crosspath limit. Combine damage, armor piercing, traffic control, stealth detection, area attacks, chain attacks, and automation support.
+
+## About the project
+
+ZERO//DAY is an original cybersecurity-themed strategy game and AI-assisted software engineering portfolio project. It translates network defense concepts into fictional game mechanics, not real-world network operations.
+
+- Dependency-free ECMAScript with deterministic, fixed-step simulation and isolated Canvas 2D rendering.
+- Data-driven maps, enemy definitions, tower definitions, and upgrade rules.
+- Responsive interface, procedural artwork, and opt-in synthesized audio.
+- Local personal bests and tutorial preferences when browser storage is available.
+- No external runtime calls, accounts, telemetry, secrets, or real cyber operations.
+
+## Local development (optional)
+
+The public browser version requires no setup. For development, clone the repository and open `index.html` in a modern browser, or run the local server with Node.js 20+:
 
 ```bash
 npm start
 ```
 
-Then open `http://127.0.0.1:4173`. Node 20+ is recommended. There are no package dependencies or API keys.
+Open `http://127.0.0.1:4173`. There are no package dependencies or API keys.
 
-For a portable, standalone HTML file:
-
-```bash
-npm run build
-```
-
-Open `dist/index.html` in a browser. The build bundles local CSS and JS and does not contact any servers.
-
-## Gameplay
-
-- First launch opens Quick Defense (10 waves) with a five-step, skippable tutorial using the real first wave. Tutorial completion or skipping is remembered locally; replay it from the Field Guide (resets the run).
-- Pick one of three maps and five mission protocols using **New operation**.
-- Select a unit, then click an empty cell near the network route.
-- Start the wave; eliminate threats, earn credits, and prevent leaks.
-- Select existing defenses to choose two upgrade paths (three tiers each, max 3/2), targeting priority, or resale.
-- Mix damage, armor piercing, traffic control, stealth detection, area attacks, chain attacks and automation support.
-- Quick Defense: 10 waves; Standard: 40; Daily Breach: 20; Endless and Sandbox offer open-ended play.
-- Inspect all nine enemy types in **Field Guide → Know your enemy**, or click incoming threat chips to see their actual appearance, base stats, abilities and recommended counters.
-- Bosses arrive every tenth wave. Local personal bests persist when browser storage is available.
-
-**Keyboard:** 1–8 select towers; focus the grid then arrows and Enter to place; Space starts a wave; P pauses; Esc clears selection.
-
-## Engineering
-
-- Dependency-free ECMAScript with deterministic, fixed-step simulation and isolated Canvas 2D rendering.
-- Data-driven maps, enemy definitions, tower definitions, and upgrade rules.
-- Responsive DOM interface, procedural artwork and opt-in synthesized audio.
-- No external calls, accounts, telemetry, secrets, or real cyber operations.
+Run the automated tests and produce a standalone offline HTML build:
 
 ```bash
 npm test
 npm run build
 ```
 
-See [Game Design](docs/GAME_DESIGN.md), [Architecture](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md) and [Agent instructions](AGENTS.md).
+Open `dist/index.html` to play the offline build.
+
+See [Game Design](docs/GAME_DESIGN.md), [Architecture](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md), and [Agent instructions](AGENTS.md).
 
 ## License
 
-MIT. The project remains private until the owner explicitly authorizes a public release.
+MIT — see [LICENSE](LICENSE).
