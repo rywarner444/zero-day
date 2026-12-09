@@ -11,7 +11,9 @@
 
 ## v0.2 — Feedback and balancing
 - Tune economy, wave duration, difficulty progression and upgrade identity from playtest feedback.
-- Introduce boss phase visuals/abilities, threat compendium, better path/tower visual contrast and richer sound.
+- [x] Quick Defense default, action-driven skippable tutorial, persistent completion and replay.
+- [x] Interactive threat compendium with actual enemy artwork, base stats and counter recommendations.
+- Introduce additional boss phase visuals/abilities, better path/tower visual contrast and richer sound.
 - Add browser-level regression checks when a browser runtime is available.
 - Test accessibility, mobile placement workflow and low-resolution layouts.
 

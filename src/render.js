@@ -22,16 +22,17 @@ class Renderer{
  const from=way[0],to=way.at(-1);rr(c,0,from.y-21,35,42,4,'#2d1722','#ff657d');rr(c,W-35,to.y-23,35,46,4,'#16372e','#6be9a5');label(c,'IN',10,from.y+4,'#ff92a4',9);label(c,'CORE',W-33,to.y+4,'#80f9b6',9);
  for(let x=1;x<COLS;x+=3)label(c,String(x).padStart(2,'0'),x*TILE+4,10,'#6d8996',8);
  }
- draw(game,hover,selected,placing,tick,paused){this.resize();if(this.mapId!==game.map.id)this.background(game);const c=this.ctx;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.drawImage(this.bg,0,0,W,H);
+ draw(game,hover,selected,placing,tick,paused,trainingTile=null){this.resize();if(this.mapId!==game.map.id)this.background(game);const c=this.ctx;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.drawImage(this.bg,0,0,W,H);
  const t=paused?game.time:tick,way=game.path.pts,from=way[0],to=way.at(-1);glow(c,8,from.y,42,'#ff657d');glow(c,W-11,to.y,52,'#70f0ac');
  for(let d=(t*54)%95;d<game.path.length;d+=95){const p=root.ZeroDay.at(game.path,d);circle(c,p.x,p.y,2.2,game.map.accent+'a0');}
  if(game.pulse>0){c.strokeStyle='#ff6178'+Math.floor(game.pulse/.65*180).toString(16).padStart(2,'0');c.lineWidth=7;c.strokeRect(3,3,W-6,H-6);}
- if(hover&&placing){const p=center(hover.x,hover.y),b=TOWERS.find(b=>b.id===placing),valid=game.canPlace(hover.x,hover.y)&&game.cash>=b.cost;const col=valid?b.color:'#ff657d';circle(c,p.x,p.y,b.range,col+'0d',col+'99',1.5);rr(c,p.x-23,p.y-23,46,46,5,col+'25',col);if(valid){c.globalAlpha=.6;this.tower(c,{...p,type:placing,angle:-Math.PI/2,levels:[0,0]},t,false);c.globalAlpha=1;}}
+ if(trainingTile){const p=center(trainingTile.x,trainingTile.y);rr(c,p.x-23,p.y-23,46,46,5,'#55e0ec32','#a5fbff');c.save();c.strokeStyle='#a5fbff';c.lineWidth=3;c.setLineDash([7,4]);c.strokeRect(p.x-22,p.y-22,44,44);c.restore();}if(hover&&placing){const p=center(hover.x,hover.y),b=TOWERS.find(b=>b.id===placing),valid=game.canPlace(hover.x,hover.y)&&game.cash>=b.cost;const col=valid?b.color:'#ff657d';circle(c,p.x,p.y,b.range,col+'0d',col+'99',1.5);rr(c,p.x-23,p.y-23,46,46,5,col+'25',col);if(valid){c.globalAlpha=.6;this.tower(c,{...p,type:placing,angle:-Math.PI/2,levels:[0,0]},t,false);c.globalAlpha=1;}}
  const sel=game.towers.find(t=>t.id===selected);if(sel){let s=towerStats(sel);circle(c,sel.x,sel.y,s.range,s.color+'12',s.color+'b0',1.5);}
  for(const unit of game.towers)this.tower(c,unit,t,unit.id===selected);
  for(const e of game.enemies)if(e.hp>0)this.enemy(c,e,t);
  for(const e of game.effects){let f=e.life/e.maxLife;c.globalAlpha=f;if(e.kind==='beam'){line(c,e.x,e.y,e.x2,e.y2,e.color+'60',7);line(c,e.x,e.y,e.x2,e.y2,e.color,2.5);circle(c,e.x2,e.y2,5,e.color+'70');}else if(e.kind==='blast'){circle(c,e.x2,e.y2,(e.r||35)*(1-f*.7),e.color+'22',e.color,2);glow(c,e.x2,e.y2,25,e.color);}else{const r=5+(1-f)*25;circle(c,e.x,e.y,r,null,e.color,2);for(let i=0;i<6;i++){let a=i*TAU/6;line(c,e.x+Math.cos(a)*r*.7,e.y+Math.sin(a)*r*.7,e.x+Math.cos(a)*r,e.y+Math.sin(a)*r,e.color,2);}}c.globalAlpha=1;}
  if(hover&&!placing){const p=center(hover.x,hover.y);rr(c,p.x-23,p.y-23,46,46,4,null,'#7bdfe777');}
+ if(trainingTile){const p=center(trainingTile.x,trainingTile.y);c.textAlign='center';rr(c,p.x-39,p.y+26,78,17,3,'#0b1f2c','#55e0ec');label(c,'DEPLOY HERE',p.x,p.y+38,'#b8fcff',10);c.textAlign='left';}
  if(game.wave===0&&game.towers.length===0&&!placing){rr(c,W/2-143,H/2-26,286,52,6,'#08131ce8','#3a6572');c.textAlign='center';label(c,'DEPLOY YOUR FIRST DEFENSE',W/2,H/2-3,'#b0edf0',13);label(c,'Select a unit in the arsenal →',W/2,H/2+15,'#8fa7b5',11);c.textAlign='left';}
  }
  tower(c,t,time,selected){const b=TOWERS.find(b=>b.id===t.type),color=b.color,l=t.levels[0]+t.levels[1],x=t.x,y=t.y;c.save();c.translate(x,y);
@@ -45,6 +46,7 @@ class Renderer{
  if(b.kind==='blast'){rr(c,11,-7,9,14,2,'#3c4d55',color);}
  }
  c.restore();if(l){for(let i=0;i<l;i++){rr(c,x-((l-1)*3)-2+i*6,y+18,4,3,1,color);}}}
+ previewEnemy(canvas,type){const b=ENEMIES[type];if(!b)return;const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);const scale=type==='boss'?2.2:type==='ransomware'?2.6:3.2;c.save();c.translate(canvas.width/2,canvas.height/2);c.scale(scale,scale);this.enemy(c,{type,x:0,y:0,angle:0,hp:b.hp,maxHp:b.hp,slowTime:0,dotTime:0},.3);c.restore();}
  enemy(c,e,t){const b=ENEMIES[e.type],x=e.x,y=e.y,r=e.type==='boss'?22:e.type==='ransomware'?15:e.type==='trojan'?12:e.type==='fragment'?6:9;const color=b.color;c.save();c.translate(x,y);if(b.stealth)c.globalAlpha=.58+.18*Math.sin(t*5);glow(c,0,0,r*2.2,color);c.rotate(e.angle+(b.shape==='diamond'?Math.PI/4:0));
  switch(b.shape){case 'worm': for(let i=2;i>=0;i--){circle(c,-i*6,0,r-i*1.5,'#382d26',color,1.7);}break;
  case 'cluster': for(let i=0;i<3;i++){circle(c,Math.cos(i*TAU/3)*5,Math.sin(i*TAU/3)*5,6,'#3e263b',color,1.2);}break;
