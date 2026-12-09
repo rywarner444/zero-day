@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="description" content="Defend the core in ZERO//DAY, an original cybersecurity tower defense game.">
+<title>ZERO//DAY — Network Defense</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="sigil"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 32 9v12L18 34 4 21V9Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 7-9 13h7l-2 9 10-15h-8Z" fill="currentColor"/></svg></div><div><div class="wordmark">ZERO<span>//</span>DAY <b>01</b></div><div class="eyebrow">NETWORK DEFENSE SYSTEM</div></div></div>
+  <div class="top-center"><span class="status-dot"></span> SYSTEM ONLINE <span class="top-sep">/</span> <span id="missionLabel">SECTOR 01</span></div>
+  <nav><button id="sound" class="sub-btn" aria-pressed="false" title="Toggle audio">◖ SOUND OFF</button><button id="help" class="sub-btn">? FIELD GUIDE</button><button id="newMission" class="sub-btn primary-outline">NEW OPERATION</button></nav>
+</header>
+<main>
+<section class="intro"><div><div class="eyebrow accent"><span class="status-dot"></span> DEFENSE OPERATIONS / <span id="modeLabel">STANDARD</span></div><h1 id="mapTitle">The Perimeter<span>.</span></h1><p id="mapSubtitle">Enterprise gateway · Protect the data core from malicious traffic.</p></div><div class="version">PRIVATE BUILD <strong>V0.1</strong><br><span id="best">PERSONAL BEST —</span></div></section>
+<section class="metrics" aria-label="Mission status">
+ <div class="metric"><span class="metric-icon green">◇</span><div><div class="eyebrow">CORE INTEGRITY</div><strong id="core">100<span>%</span></strong><div class="meter"><i id="coreBar"></i></div></div></div>
+ <div class="metric"><span class="metric-icon gold">⬡</span><div><div class="eyebrow">AVAILABLE CREDITS</div><strong id="cash">650</strong><small id="earnings">+0 earned</small></div></div>
+ <div class="metric"><span class="metric-icon cyan">≋</span><div><div class="eyebrow">THREAT WAVE</div><strong id="wave">00 <span>/ 40</span></strong><small id="waveStatus">Awaiting deployment</small></div></div>
+ <div class="metric"><span class="metric-icon pink">✛</span><div><div class="eyebrow">THREATS NEUTRALIZED</div><strong id="kills">0</strong><small id="leaks">0 breaches</small></div></div>
+</section>
+<div class="workbench">
+<section class="battle">
+ <div class="panel board-panel">
+ <div class="panel-head"><div><span class="eyebrow accent">LIVE NETWORK TOPOLOGY</span><span class="board-name" id="boardName">/ SECTOR 01</span></div><div class="legend"><span><i class="red-dot"></i> Threat</span><span><i class="blue-dot"></i> Defense</span><span><i class="green-dot"></i> Core</span></div></div>
+ <div class="canvas-wrap"><canvas id="board" width="960" height="672" tabindex="0" aria-label="Network defense grid. Use arrow keys to move the placement cursor and Enter to deploy or select."></canvas><div class="board-tag">GRID 20×14 <span>·</span> TACTICAL VIEW</div><div id="toast" class="toast" role="status"></div></div>
+ <div class="controls">
+ <div class="speed-group"><button id="pause" title="Pause (P)">Ⅱ</button><button data-speed="1" class="speed selected">1×</button><button data-speed="2" class="speed">2×</button><button data-speed="4" class="speed">4×</button></div>
+ <label class="auto-label"><input id="auto" type="checkbox"> Auto-wave</label>
+ <button id="start" class="start">INITIATE WAVE 01 <span>▶</span></button>
+ </div>
+ </div>
+ <section class="panel intel">
+ <div class="panel-head"><span class="eyebrow accent">THREAT INTELLIGENCE</span><span id="nextWave" class="eyebrow"></span></div>
+ <div id="preview" class="preview"></div>
+ <div class="feed"><span class="eyebrow">RECENT EVENT</span><span id="event" role="status"></span></div>
+ </section>
+</section>
+<aside class="sidebar">
+ <section class="panel arsenal"><div class="panel-head"><div><span class="eyebrow accent">DEFENSE ARSENAL</span><div class="section-sub">Select a unit, then deploy on the grid.</div></div><span class="mini-tag">08 UNITS</span></div><div id="towers" class="tower-list"></div></section>
+ <section class="panel inspector" id="inspector"><div class="panel-head"><span class="eyebrow accent">UNIT CONFIGURATION</span><span id="selectionTag" class="mini-tag">STANDBY</span></div><div id="details" class="details"></div></section>
+</aside>
+</div>
+<footer><span>ZERO//DAY <b>•</b> ORIGINAL CYBER DEFENSE SIMULATION</span><span>1–8 select unit · Enter deploy · Space wave · P pause · Esc clear</span></footer>
+</main>
+</div>
+<dialog id="missionDialog" class="dialog"><div class="dialog-top"><span class="eyebrow accent">OPERATION SELECT</span><button class="close" data-close="missionDialog" aria-label="Close">×</button></div><h2>Choose your battlefield<span>.</span></h2><p>Every network has a weak point. Make sure the core isn't yours.</p><div id="mapOptions" class="map-options"></div><label class="eyebrow" for="mode">MISSION PROTOCOL</label><select id="mode"><option value="quick">Quick Defense — 10 waves</option><option value="standard" selected>Standard — 40 waves</option><option value="endless">Endless — survive as long as possible</option><option value="daily">Daily Breach — 20 seeded waves</option><option value="sandbox">Sandbox — 25,000 starting credits</option></select><p class="warning">Starting a new operation resets the current run.</p><button id="launch" class="start full">INITIALIZE OPERATION <span>▶</span></button></dialog>
+<dialog id="guideDialog" class="dialog"><div class="dialog-top"><span class="eyebrow accent">FIELD GUIDE / 01</span><button class="close" data-close="guideDialog" aria-label="Close">×</button></div><h2>Defend the core<span>.</span></h2><p>Malicious entities follow the illuminated network route. Intercept them before they reach the green core.</p><div class="guide-steps"><div><b>01</b><strong>Build</strong><p>Select a turret, then click an empty grid cell. The projected ring shows its range.</p></div><div><b>02</b><strong>Survive</strong><p>Start the wave. Eliminate threats to earn credits; leaks reduce core integrity.</p></div><div><b>03</b><strong>Upgrade</strong><p>Select a placed turret to choose upgrades and targeting. Mix damage, control, and support.</p></div></div><h3>Know your enemy</h3><div id="enemyGuide" class="enemy-guide"></div><button data-close="guideDialog" class="start full">RETURN TO OPERATIONS <span>▶</span></button></dialog>
+<dialog id="resultDialog" class="dialog result"><div class="dialog-top"><span class="eyebrow accent">OPERATION REPORT</span><button class="close" data-close="resultDialog" aria-label="Close">×</button></div><div id="resultContent"></div><button id="retry" class="start full">REDEPLOY <span>↻</span></button><button id="different" class="sub-btn full">CHOOSE ANOTHER OPERATION</button></dialog>
+<script src="src/engine.js"></script><script src="src/render.js"></script><script src="src/app.js"></script>
+</body></html>
